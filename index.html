@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-text-size="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/webp" href="/assets/images/logo.webp" />
+    <title>PocketMate</title>
+    <meta name="description" content="PocketMate is a student expense tracker, budget planner and bill splitter. Track spending, set goals, split costs with friends." />
+    <meta name="theme-color" content="#6c4ef6" />
+    <meta property="og:title" content="PocketMate - student finance, simplified" />
+    <meta property="og:description" content="Track expenses, plan budgets and split bills with friends." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/images/hero.webp" />
+    <script>
+      /* Apply the saved theme and text size before first paint (prevents a flash of the wrong theme). */
+      try {
+        var r = document.documentElement, t = localStorage.getItem('pocketmate-theme'), z = localStorage.getItem('pocketmate-text-size');
+        r.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        r.dataset.textSize = z === 'compact' || z === 'large' ? z : 'comfortable';
+      } catch (err) { /* storage blocked: keep defaults */ }
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

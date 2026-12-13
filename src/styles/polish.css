@@ -1,0 +1,475 @@
+/* ==========================================================================
+   PocketMate polish layer v1.2  (additive only; loads after styles.css)
+   Goal: clearer edges, visible toggles, honest focus states, tactile motion.
+   Nothing here changes layout, palette or copy. Delete this file to revert.
+   ========================================================================== */
+
+:root {
+  --edge: #d9ccf7;            /* clearer card / control outline than --border */
+  --edge-strong: #b8a6f0;     /* hover + toggle outline */
+  --ring: 0 0 0 3px rgba(108, 78, 246, 0.24);
+  --lift: 0 1px 2px rgba(86, 54, 150, 0.06), 0 8px 22px rgba(86, 54, 150, 0.09);
+  --lift-hover: 0 2px 4px rgba(86, 54, 150, 0.08), 0 16px 34px rgba(86, 54, 150, 0.16);
+  --inset: inset 0 1px 3px rgba(86, 54, 150, 0.16);
+  --ease: cubic-bezier(0.22, 0.8, 0.25, 1);
+  --ok-ink: #0f7a5a;          /* readable greens / ambers / reds for small text */
+  --warn-ink: #8f5b00;
+  --bad-ink: #c0284f;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c4ef6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] {
+  --edge: #583688;
+  --edge-strong: #7d58b8;
+  --ring: 0 0 0 3px rgba(176, 120, 255, 0.4);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.35);
+  --lift-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 34px rgba(0, 0, 0, 0.5);
+  --inset: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  --ok-ink: #74f0c8;
+  --warn-ink: #ffd27d;
+  --bad-ink: #ff9db8;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9a6ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+::selection { background: rgba(108, 78, 246, 0.24); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+
+/* ---------- 1. Honest keyboard focus everywhere ---------- */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, .nav-item:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.sidebar .nav-item:focus-visible { outline-color: #fff; }
+
+/* ---------- 2. Cards: defined edge + layered shadow, soft deepen on hover ---------- */
+.panel, .settings-tile, .data-card, .profile-panel, .page-intro {
+  border-color: var(--edge);
+  box-shadow: var(--lift);
+  transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s;
+}
+.panel:hover, .profile-panel:hover { box-shadow: var(--lift-hover); }
+.summary-card, .friend, .bill, .goal, .pool, .category, .factor-card, .tracker-chip, .history-row, .split-card,
+.goal-manager-item, .pool-manager-item, .category-manager-list > div, .data-card, .expense-kpis > span {
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s, background-color 0.22s;
+}
+.summary-card:hover, .friend:hover { transform: translateY(-2px); box-shadow: var(--lift-hover); }
+.bill, .goal, .pool, .category, .factor-card, .tracker-chip, .history-row, .split-card, .goal-manager-item, .pool-manager-item,
+.category-manager-list > div, .expense-kpis > span { border-color: var(--edge); }
+.bill:hover, .goal:hover, .pool:hover, .factor-card:hover, .tracker-chip:hover, .history-row:hover, .split-card:hover,
+.goal-manager-item:hover, .pool-manager-item:hover, .category-manager-list > div:hover, .expense-kpis > span:hover, .data-card:hover {
+  transform: translateY(-2px); border-color: var(--edge-strong); box-shadow: var(--lift);
+}
+.settings-tile:hover { border-color: var(--edge-strong); box-shadow: var(--lift-hover); }
+.category:hover { transform: translateY(-3px); }
+.category-icon { transition: transform 0.22s var(--ease), box-shadow 0.22s; }
+.category:hover .category-icon { transform: scale(1.08); box-shadow: var(--lift); }
+
+/* recent transactions: quiet dividers so rows read as rows */
+.transaction { box-shadow: 0 1px 0 color-mix(in srgb, var(--edge) 55%, transparent); transition: background-color 0.2s, transform 0.2s var(--ease), border-color 0.2s; }
+.transaction:hover, .transaction.open { box-shadow: var(--lift); }
+
+/* ---------- 3. Progress tracks: visible rails, glossy fills, animated width ---------- */
+.progress-track, .health-track, .budget-track, .bar-track { box-shadow: var(--inset), 0 0 0 1px var(--edge); }
+.progress-fill, .health-fill, .bar-fill, #budgetFill { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38); transition: width 0.7s var(--ease), background-color 0.3s; }
+
+/* ---------- 4. Form controls: stronger outline, hover, focus ring, custom chevron ---------- */
+.settings-form input, .settings-form select, .settings-form textarea, .history-tools input, .history-tools select,
+.participant-editor input, .field input, .field select, .field textarea, .contact-form input, .contact-form select,
+.contact-form textarea, .input-prefix, .time-filter {
+  border-color: var(--edge); transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.settings-form input:hover, .settings-form select:hover, .settings-form textarea:hover, .history-tools input:hover,
+.history-tools select:hover, .participant-editor input:hover, .field input:hover, .field select:hover, .field textarea:hover,
+.contact-form input:hover, .contact-form select:hover, .contact-form textarea:hover, .input-prefix:hover, .time-filter:hover {
+  border-color: var(--edge-strong);
+}
+.settings-form input:focus, .settings-form select:focus, .settings-form textarea:focus, .history-tools input:focus,
+.history-tools select:focus, .participant-editor input:focus, .field input:focus, .field select:focus, .field textarea:focus,
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus, .time-filter:focus,
+.input-prefix:focus-within {
+  border-color: var(--primary); box-shadow: var(--ring); outline: none;
+}
+.settings-form select, .history-tools select, .field select, .contact-form select, .time-filter, .participant-editor select {
+  appearance: none; -webkit-appearance: none; padding-right: 36px;
+  background-image: var(--chevron); background-repeat: no-repeat; background-position: right 12px center; background-size: 15px;
+}
+.auth-page .field input:hover { border-color: var(--edge-strong); }
+.auth-page .field input:focus { box-shadow: var(--ring); }
+.status-message { transition: opacity 0.25s; }
+
+/* ---------- 5. Toggles ---------- */
+/* Settings dark-mode switch: was #dce0ea on white (almost invisible) and mouse-only */
+.master-theme-switch input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.master-theme-switch span { background: #cdc5e8; box-shadow: inset 0 0 0 1.5px var(--edge-strong), var(--inset); transition: background 0.28s var(--ease), box-shadow 0.28s var(--ease); }
+.master-theme-switch span:before { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 3px 8px rgba(58, 34, 120, 0.3); transition: transform 0.3s var(--ease), box-shadow 0.2s; }
+.master-theme-switch:hover span { box-shadow: inset 0 0 0 1.5px var(--primary), var(--inset); }
+.master-theme-switch input:focus-visible + span { box-shadow: var(--ring), inset 0 0 0 1.5px var(--primary); }
+.master-theme-switch input:checked + span { background: linear-gradient(90deg, var(--primary), var(--primary2)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28), 0 0 0 1px var(--primary), 0 4px 12px rgba(108, 78, 246, 0.42); }
+.master-theme-switch input:active + span:before { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(58, 34, 120, 0.25); }
+[data-theme="dark"] .master-theme-switch span { background: #4a2f78; }
+
+/* Marketing-page theme switch */
+.theme-switch .slider { box-shadow: inset 0 0 0 1.5px var(--edge-strong), var(--inset); }
+.theme-switch:hover .slider { box-shadow: inset 0 0 0 1.5px var(--primary), var(--inset); }
+.theme-switch input:focus-visible + .slider { box-shadow: var(--ring), inset 0 0 0 1.5px var(--primary); }
+
+/* Split tracker switches (per-person + overall) */
+.switch i { box-shadow: inset 0 0 0 1.5px var(--edge-strong), var(--inset); transition: background 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+.switch i:after { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(58, 34, 120, 0.25); transition: transform 0.28s var(--ease); }
+.switch:hover i { box-shadow: inset 0 0 0 1.5px var(--primary), var(--inset); }
+.switch input:checked + i { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3), 0 2px 8px rgba(53, 201, 161, 0.45); }
+.switch input:focus-visible + i { box-shadow: var(--ring), inset 0 0 0 1.5px var(--primary); }
+.switch input:checked ~ span { color: var(--ok-ink); }
+.owe-row { transition: opacity 0.25s, background-color 0.25s, border-color 0.2s; }
+.owe-row:hover { border-color: var(--edge-strong); }
+
+/* ---------- 6. Badges + figures: readable ink on tinted backgrounds ---------- */
+.status-badge { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+.status-badge.settled { color: var(--ok-ink); }
+.status-badge.partial { color: var(--warn-ink); }
+.status-badge.pending { color: var(--bad-ink); }
+.tracker-chip.owed b { color: var(--ok-ink); }
+.tracker-chip.owe b { color: var(--bad-ink); }
+
+/* ---------- 7. Buttons: tactile hover + press, clearer soft buttons ---------- */
+.btn-primary, .btn-soft, .btn-danger, .submit-button, .split-options button, .outline, .add-inline-button, .settings-tile.settings-button, .nav-item {
+  transition: transform 0.18s var(--ease), box-shadow 0.22s, background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.2s;
+}
+.btn-primary:hover, .submit-button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(108, 78, 246, 0.38); filter: brightness(1.04); }
+.btn-danger:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(214, 51, 108, 0.35); }
+.btn-primary:active, .btn-soft:active, .btn-danger:active, .submit-button:active, .split-options button:active, .outline:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+.btn-soft { border: 1px solid var(--edge-strong); }
+.btn-soft:hover { transform: translateY(-1px); border-color: var(--primary); background-color: var(--track); box-shadow: var(--lift); }
+.outline:hover { background-color: var(--track); box-shadow: var(--lift); transform: translateY(-1px); }
+.split-options button:hover { border-color: var(--primary); color: var(--primary); }
+.split-options button.active { box-shadow: 0 6px 16px rgba(108, 78, 246, 0.35); }
+.split-options button.active:hover { color: #fff; }
+button:disabled, .btn-primary:disabled, .btn-soft:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* small icon buttons (edit / delete / + / x / pay): real hit area + visible hover */
+.table-action, .remove-item, .category-manager-list button {
+  display: inline-flex; width: 30px; height: 30px; margin-left: 4px; align-items: center; justify-content: center;
+  border-radius: 9px; line-height: 1; transition: background-color 0.18s, color 0.18s, transform 0.18s var(--ease), box-shadow 0.18s;
+}
+.table-action:hover, .remove-item:hover, .category-manager-list button:hover { background: var(--track); transform: scale(1.1); box-shadow: inset 0 0 0 1px var(--edge-strong); }
+.edit-action:hover, .remove-item[data-act="add"]:hover { color: var(--primary); }
+.remove-item[data-act="pay"], .remove-item[data-act="pay"]:hover { color: var(--ok-ink); }
+.table-action:active, .remove-item:active { transform: scale(0.94); }
+.add-inline-button { padding: 6px 10px; border-radius: 10px; }
+.add-inline-button:hover { background: var(--track); box-shadow: inset 0 0 0 1px var(--edge); }
+
+/* ---------- 8. Tables, chips, pills ---------- */
+.table-wrap { border-color: var(--edge); scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
+.table-wrap tbody tr { transition: background-color 0.15s; }
+.table-wrap tbody tr:hover { background: var(--panel-alt); }
+:where(.table-category) { background: var(--primary); }          /* custom categories were white-on-white */
+.table-category.health-cat { background: var(--teal); }
+.table-category.custom-cat { background: var(--primary); }
+.table-category.subscription { background: var(--peach); color: #5a3300; }
+.category-badge.health-bg { background: var(--teal); }
+.person-chip { border: 1px solid var(--edge); cursor: pointer; transition: all 0.2s var(--ease); user-select: none; }
+.person-chip.is-on { background: var(--panel-alt); border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.person-chip.is-on:not([data-toggle="You"])::after { content: "\2713"; color: var(--primary); font-weight: 800; }
+.person-chip.is-off { opacity: 0.6; border-style: dashed; }
+.person-chip:not([data-toggle="You"]):hover { transform: translateY(-1px); box-shadow: var(--lift); }
+.pill { box-shadow: inset 0 0 0 1px var(--edge); }
+.history-list, .pending-grid { scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
+
+/* ---------- 9. Reports ---------- */
+.report-x-axis { padding-right: 6px; box-sizing: border-box; }
+.report-bar-income, .report-bar-expense { transform-origin: bottom; transition: filter 0.2s, transform 0.2s var(--ease); }
+.report-bar-income:hover, .report-bar-expense:hover { filter: brightness(1.1); transform: scaleY(1.03); }
+.report-point { transition: r 0.2s, filter 0.2s; }
+.report-point:hover { r: 7; filter: drop-shadow(0 2px 4px rgba(108, 78, 246, 0.5)); }
+.legend-line, .legend-item { border-radius: 8px; transition: background-color 0.18s; }
+.legend-line:hover, .legend-item:hover { background: var(--panel-alt); }
+
+/* ---------- 10. Contact panel: off-screen shadow was bleeding onto the page edge ---------- */
+.contact-dock:not(.open) { box-shadow: none; visibility: hidden; transition: transform 0.35s var(--ease), visibility 0s linear 0.35s, box-shadow 0.2s; }
+.contact-dock.open { visibility: visible; transition: transform 0.35s var(--ease), visibility 0s; }
+
+/* ---------- 11. Dark theme: tiles that stayed light-pastel on dark cards ---------- */
+[data-theme="dark"] .entertainment-t { background: #174f45; color: #7ee8c9; }
+[data-theme="dark"] .health-t { background: #17406b; color: #8ec8ff; }
+[data-theme="dark"] .others-t { background: #3a2468; color: #cdb4ff; }
+[data-theme="dark"] .panel, [data-theme="dark"] .settings-tile { border-color: var(--edge); }
+[data-theme="dark"] .sidebar { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+
+/* ---------- 12. Entrance motion (first paint only; JS removes .pm-intro after ~1.6 s) ---------- */
+@keyframes pmRise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pmGrowX { from { transform: scaleX(0); } }
+@keyframes pmGrowY { from { transform: scaleY(0); } }
+@keyframes pmDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pmPop { from { opacity: 0; transform: scale(0.4); } }
+html.pm-intro .welcome, html.pm-intro .page-intro, html.pm-intro .health { animation: pmRise 0.5s var(--ease) backwards; }
+html.pm-intro .summary-card, html.pm-intro .summary-cards > *, html.pm-intro .panel { animation: pmRise 0.55s var(--ease) backwards; }
+html.pm-intro .summary > :nth-child(2), html.pm-intro .summary-cards > :nth-child(2) { animation-delay: 0.05s; }
+html.pm-intro .summary > :nth-child(3), html.pm-intro .summary-cards > :nth-child(3) { animation-delay: 0.1s; }
+html.pm-intro .summary > :nth-child(4), html.pm-intro .summary-cards > :nth-child(4) { animation-delay: 0.15s; }
+html.pm-intro .row > :nth-child(2) { animation-delay: 0.06s; }
+html.pm-intro .row > :nth-child(3) { animation-delay: 0.12s; }
+html.pm-intro .progress-fill, html.pm-intro .health-fill, html.pm-intro .bar-fill, html.pm-intro #budgetFill { transform-origin: left center; animation: pmGrowX 0.9s var(--ease) 0.25s backwards; }
+html.pm-intro .report-bar-income, html.pm-intro .report-bar-expense { animation: pmGrowY 0.8s var(--ease) 0.25s backwards; }
+html.pm-intro .report-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: pmDraw 1.2s ease 0.2s backwards; }
+html.pm-intro .report-point { animation: pmPop 0.4s var(--ease) 1s backwards; }
+
+/* ---------- 13. Touch + motion preferences ---------- */
+@media (pointer: coarse) {
+  .table-action, .remove-item, .category-manager-list button { width: 40px; height: 40px; }
+  .switch i { width: 44px; height: 26px; } .switch i:after { width: 20px; height: 20px; } .switch input:checked + i:after { transform: translateX(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- 14. Late refinements from visual review ---------- */
+.settings-select { border-color: var(--edge); }
+#billsList .goal-manager-item, #friendsList .goal-manager-item { display: flex; align-items: center; min-height: 54px; }
+#billsList .goal-manager-title, #friendsList .goal-manager-title { flex: 1; margin: 0; }
+
+/* ---------- 15. Auth + marketing pages ---------- */
+.auth-page .field input { border-color: #d3ccea; }
+[data-theme="dark"] .auth-page .field input { border-color: #4a4660; }
+.auth-page .submit-button { box-shadow: 0 8px 20px rgba(108, 78, 246, 0.3); }
+.auth-page .submit-button:hover { box-shadow: 0 12px 26px rgba(108, 78, 246, 0.42); transform: translateY(-1px); }
+.auth-page .submit-button:active { transform: scale(0.99); box-shadow: none; }
+.auth-page .submit-button[disabled] { opacity: 0.7; cursor: progress; }
+.demo-credentials { border: 1px dashed var(--edge-strong); border-radius: 10px; }
+.demo-credentials a { color: var(--primary); font-weight: 700; text-decoration: none; border-bottom: 1px dashed currentColor; cursor: pointer; }
+.demo-credentials a:hover { border-bottom-style: solid; }
+.back-link, .switch-auth a, .field-heading a { transition: color 0.2s, transform 0.2s var(--ease); }
+.back-link:hover { transform: translateX(-2px); }
+
+.feature-card, .info-card, .action-card, .team-card, .contact-panel, .spending-card { border: 1px solid var(--edge); box-shadow: var(--lift); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s; }
+.feature-card:hover, .info-card:hover, .action-card:hover, .team-card:hover { border-color: var(--edge-strong); box-shadow: var(--lift-hover); }
+.contact-channel { border-color: var(--edge); transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s; }
+.contact-channel:hover { transform: translateY(-2px); border-color: var(--edge-strong); box-shadow: var(--lift); }
+.hero-content .btn { margin-top: 18px; }
+.btn, .cta-btn, .signin, .signup { transition: transform 0.18s var(--ease), box-shadow 0.22s, background-color 0.2s, color 0.2s, border-color 0.2s; }
+.btn:hover, .cta-btn:hover, .signin:hover, .signup:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(108, 78, 246, 0.3); }
+.btn:active, .cta-btn:active, .signin:active, .signup:active { transform: scale(0.98); box-shadow: none; }
+.top-nav a, .footer-links a, .footer-contact a { transition: color 0.2s, transform 0.2s var(--ease); }
+.footer-links a:hover { transform: translateX(3px); }
+.bottom-nav a { transition: color 0.2s, transform 0.2s var(--ease); }
+.bottom-nav a:active { transform: scale(0.94); }
+.team-card .member-avatar, .social-links a { transition: transform 0.22s var(--ease), box-shadow 0.22s; }
+.team-card:hover .member-avatar { transform: scale(1.06); box-shadow: var(--lift); }
+.social-links a:hover { transform: translateY(-2px); }
+[data-theme="dark"] .feature-card, [data-theme="dark"] .info-card, [data-theme="dark"] .action-card, [data-theme="dark"] .team-card,
+[data-theme="dark"] .contact-panel, [data-theme="dark"] .spending-card { border-color: #34324a; }
+
+/* ---------- 16. Dark: pale icon tile with a white glyph (Log out) was unreadable ---------- */
+[data-theme="dark"] .settings-icon.red-icon { background: #612544; color: #ff9db8; }
+
+/* ---------- 17. Phones: stop sideways scrolling (grid children could not shrink below their content) ---------- */
+@media (max-width: 760px) {
+  .health { min-width: 0; width: 100%; max-width: 100%; }
+  .expense-lower-grid > *, .expense-top-grid > *, .goals-pools-below > *, .settings-layout > *, .reports-chart-grid > *, .row > * { min-width: 0; max-width: 100%; }
+  .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .settings-column, .settings-group, .settings-tile { min-width: 0; max-width: 100%; }
+}
+
+/* ---------- 18. Split tracker on narrow screens ---------- */
+.owe-row .who { flex: 1 1 96px; min-width: 96px; }
+.owe-row > b { white-space: nowrap; }
+@media (max-width: 520px) {
+  .owe-row { flex-wrap: wrap; row-gap: 8px; }
+  .owe-row .switch { margin-left: auto; }
+  .split-tracker .panel-header { flex-wrap: wrap; row-gap: 12px; }
+  .tracker-head-stats { width: 100%; }
+  .tracker-chip { flex: 1 1 90px; min-width: 0; }
+}
+
+/* ---------- 19. "+ Add Goal / Pool / Bill / Category": plain blue text -> real buttons ---------- */
+.add-inline-button, #addCategoryButton, #addGoalButton, #addPoolButton, #addBillButton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border: 1px solid transparent; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2)); color: #fff; font-weight: 800; letter-spacing: 0.01em; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(108, 78, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28); white-space: nowrap;
+  transition: transform 0.18s var(--ease), box-shadow 0.22s, filter 0.2s;
+}
+.add-inline-button:hover, #addCategoryButton:hover, #addGoalButton:hover, #addPoolButton:hover, #addBillButton:hover {
+  background: linear-gradient(135deg, var(--primary), var(--primary2)); transform: translateY(-1px); filter: brightness(1.06);
+  box-shadow: 0 10px 22px rgba(108, 78, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.add-inline-button:active, #addCategoryButton:active, #addGoalButton:active, #addPoolButton:active, #addBillButton:active { transform: scale(0.97); box-shadow: 0 2px 6px rgba(108, 78, 246, 0.3); }
+.add-inline-button:focus-visible, #addCategoryButton:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+#addCategoryButton { width: 100%; margin-top: 12px; }
+
+/* ===== Dialogs and toasts (UIContext) ===== */
+.pm-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(20, 12, 40, 0.55); backdrop-filter: blur(3px); animation: pmFade 0.15s ease; }
+.pm-dialog { width: min(440px, 100%); max-height: 90vh; overflow: auto; display: grid; gap: 12px; padding: 22px; border-radius: 18px; background: var(--panel, #fff); color: var(--text, #261c3b); border: 1px solid var(--border, #e3d8fb); box-shadow: 0 24px 60px rgba(20, 12, 40, 0.35); animation: pmPop 0.18s ease; }
+.pm-dialog h3 { margin: 0; font-size: 1.15rem; }
+.pm-dialog-msg { margin: 0; color: var(--muted, #706585); line-height: 1.5; }
+.pm-field { display: grid; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+.pm-field input, .pm-field select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border, #e3d8fb); background: var(--panel-alt, #faf8ff); color: inherit; font: inherit; font-weight: 400; }
+.pm-check { display: flex; gap: 10px; align-items: center; font-size: 0.92rem; }
+.pm-dialog-err { margin: 0; color: var(--coral, #f47f94); font-size: 0.88rem; }
+.pm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.pm-toasts { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; bottom: 18px; z-index: 1100; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 36px)); }
+.pm-toast { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #25154d; color: #fff; box-shadow: 0 12px 30px rgba(20, 12, 40, 0.35); animation: pmPop 0.2s ease; font-size: 0.92rem; }
+.pm-toast.bad { background: #b83a54; }
+.pm-toast span { flex: 1; }
+.pm-toast button { background: none; border: 0; color: #cdbfff; font-weight: 700; cursor: pointer; padding: 2px 4px; }
+.pm-toast button.x { color: #fff; opacity: 0.7; font-size: 1.1rem; }
+@keyframes pmFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pmPop { from { opacity: 0; transform: translateY(8px) scale(0.98) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .pm-overlay, .pm-dialog, .pm-toast { animation: none; } }
+
+/* ===== Quick add ===== */
+.pm-fab { position: fixed; right: 22px; bottom: 22px; z-index: 900; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.9rem; line-height: 1; color: #fff; background: linear-gradient(135deg, var(--primary, #6c4ef6), var(--primary-2, #b13fee)); box-shadow: 0 12px 28px rgba(108, 78, 246, 0.45); transition: transform 0.15s ease; }
+.pm-fab:hover { transform: translateY(-2px) scale(1.05); }
+.pm-quick-input { padding: 12px 14px; font: inherit; font-size: 1.05rem; border-radius: 12px; border: 2px solid var(--primary, #6c4ef6); background: var(--panel-alt, #faf8ff); color: inherit; }
+.pm-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--panel-alt, #faf8ff); border: 1px dashed var(--border, #e3d8fb); }
+.pm-preview select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border, #e3d8fb); background: var(--panel, #fff); color: inherit; }
+@media (max-width: 700px) { .pm-fab { bottom: 78px; } }
+
+/* ===== Standalone buttons (dialogs, 404, error screen render outside .app, so they cannot rely on .btn-primary) ===== */
+.pm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 12px; border: 1px solid transparent; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+.pm-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.pm-btn:active { transform: scale(0.98); }
+.pm-btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary, #6c4ef6), var(--primary-2, #b13fee)); box-shadow: 0 8px 20px rgba(108, 78, 246, 0.3); }
+.pm-btn-danger { color: #fff; background: #d6455f; box-shadow: 0 8px 20px rgba(214, 69, 95, 0.28); }
+.pm-btn-soft { color: var(--primary, #6c4ef6); background: var(--track, #eee8ff); border-color: var(--border, #e3d8fb); }
+.pm-btn:focus-visible { outline: 3px solid rgba(108, 78, 246, 0.45); outline-offset: 2px; }
+
+/* Category rows now hold two action buttons (limit + remove) */
+.category-manager-list > div { grid-template-columns: 32px 1fr auto 32px 32px; }
+
+/* ===== Sync status ===== */
+.sync-badge { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: auto; padding: 8px 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,0.08); color: #d9d0ff; font: inherit; font-size: 0.78rem; text-align: left; cursor: default; }
+.sync-badge:not(:disabled) { cursor: pointer; }
+.sync-badge .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #35c9a1; }
+.sync-badge.syncing .dot { background: #eab94e; animation: pmPulse 1s infinite; }
+.sync-badge.offline .dot { background: #f3aa62; }
+.sync-badge.error .dot { background: #f47f94; }
+@keyframes pmPulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .sync-badge.syncing .dot { animation: none; } }
+
+/* =====================================================================
+   v3.1 visual polish: more pastel colour, SF-Symbols style icons, small fixes.
+   The core theme (purple brand, sidebar, cards) is unchanged.
+   ===================================================================== */
+:root {
+  --pa-lav: #ece6ff; --pa-mint: #d9f6ec; --pa-peach: #ffe8d8; --pa-sky: #dcefff; --pa-rose: #ffe1ea; --pa-butter: #fff1cc;
+  --ik-lav: #6c4ef6; --ik-mint: #14966f; --ik-peach: #c9691c; --ik-sky: #2a7bd0; --ik-rose: #d6406a; --ik-butter: #a97800;
+  --tile: rgba(255, 255, 255, 0.72);
+}
+[data-theme="dark"] {
+  --pa-lav: rgba(139, 77, 245, 0.24); --pa-mint: rgba(50, 213, 173, 0.17); --pa-peach: rgba(255, 173, 104, 0.17);
+  --pa-sky: rgba(99, 183, 255, 0.17); --pa-rose: rgba(255, 118, 155, 0.17); --pa-butter: rgba(255, 210, 95, 0.15);
+  --ik-lav: #c8afff; --ik-mint: #5fe0bd; --ik-peach: #ffc08e; --ik-sky: #8cc9ff; --ik-rose: #ff9db8; --ik-butter: #ffdf8a;
+  --tile: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- SF-style icons ---- */
+svg.sf { width: 1.35em; height: 1.35em; flex: none; vertical-align: -0.3em; }
+svg.sf circle { fill: var(--sf-bg, currentColor); }
+svg.sf path { fill: none; stroke: var(--sf-fg, #fff); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg.sf.bare path { stroke: currentColor; stroke-width: 2.6; }
+.add-inline-button { display: inline-flex; align-items: center; gap: 7px; }
+.add-inline-button svg.sf { --sf-bg: #fff; --sf-fg: var(--primary); }
+.sf-link { display: inline-flex; align-items: center; gap: 5px; --sf-bg: var(--primary); }
+.pm-fab svg.sf { width: 30px; height: 30px; }
+.sf-btn { padding: 2px; border: 0; border-radius: 50%; background: none; line-height: 0; cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease; }
+.sf-btn svg.sf { width: 27px; height: 27px; }
+.sf-btn:hover { transform: scale(1.12); filter: brightness(1.05); }
+.sf-btn:active { transform: scale(0.94); }
+.sf-btn:focus-visible { outline: 3px solid rgba(108, 78, 246, 0.45); outline-offset: 2px; }
+.sf-btn.mint { --sf-bg: var(--green); } .sf-btn.sky { --sf-bg: var(--blue); } .sf-btn.rose { --sf-bg: var(--pink); }
+.sf-btn.butter { --sf-bg: var(--yellow); } .sf-btn.lav { --sf-bg: var(--primary); }
+[data-theme="dark"] .sf-btn, [data-theme="dark"] .add-inline-button svg.sf { --sf-fg: #1b0f33; }
+[data-theme="dark"] .add-inline-button svg.sf { --sf-fg: #5b2fc7; }
+
+/* ---- pastel list rows (goals, pools, bills, friends, recurring) ---- */
+#goals { --row-bg: var(--pa-lav); --row-ink: var(--ik-lav); }
+#pools { --row-bg: var(--pa-sky); --row-ink: var(--ik-sky); }
+#upcoming-bills { --row-bg: var(--pa-peach); --row-ink: var(--ik-peach); }
+#friends { --row-bg: var(--pa-rose); --row-ink: var(--ik-rose); }
+#recurring { --row-bg: var(--pa-butter); --row-ink: var(--ik-butter); }
+.goal-manager-item, .pool-manager-item { background: var(--row-bg, var(--panel-alt)); border-color: transparent; padding: 14px; border-radius: 16px; }
+.goal-manager-title, .pool-manager-title { gap: 10px; font-size: calc(14px * var(--text-scale, 1)); flex-wrap: wrap; }
+.goal-manager-title b, .pool-manager-title b { color: var(--row-ink, var(--primary)); font-size: calc(13px * var(--text-scale, 1)); font-weight: 700; }
+.goal-manager-title .sf-btn:first-of-type, .pool-manager-title .sf-btn:first-of-type { margin-left: 4px; }
+.row-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 11px; background: var(--tile); color: var(--row-ink, var(--primary)); font-size: 18px; }
+.goal-manager-item .progress-track, .pool-manager-item .progress-track { background: var(--tile); }
+#pools .progress-fill { background: linear-gradient(90deg, var(--ik-sky), var(--ik-mint)); }
+.pool-list { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.bill-icon { display: grid; place-items: center; font-size: 20px; }
+
+/* ---- dashboard: safe to spend + insights ---- */
+#safeToSpend { background: linear-gradient(135deg, var(--pa-mint), var(--pa-sky)); border-color: transparent; }
+#insights { background: linear-gradient(135deg, var(--pa-lav), var(--pa-rose)); border-color: transparent; }
+.safe-bar { height: 9px; margin-top: 14px; border-radius: 99px; background: var(--tile); overflow: hidden; }
+.safe-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ik-mint), var(--ik-sky)); }
+.safe-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.safe-chips span { padding: 4px 11px; border-radius: 99px; background: var(--tile); font-size: 0.78rem; font-weight: 600; }
+.tip { display: flex; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--tile); border-left: 4px solid var(--ik-lav); line-height: 1.45; }
+.tip.good { border-left-color: var(--ik-mint); } .tip.warn { border-left-color: var(--ik-butter); } .tip.bad { border-left-color: var(--ik-rose); }
+
+/* ---- small fixes ---- */
+.history-tools input, .history-tools select { min-width: 0; }
+#transaction-history button.btn-soft { white-space: nowrap; }
+.period-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.period-step { display: flex; align-items: center; gap: 8px; }
+.period-step .label { min-width: 150px; text-align: center; font-weight: 600; }
+.period-step button { width: 38px; height: 38px; padding: 0; flex: none; }
+.sort-mobile { display: none; }
+.main-content, .main { min-width: 0; }
+
+/* ---- phones: bottom tab bar instead of the narrow rail ---- */
+@media (max-width: 700px) {
+  .app { padding: 10px 10px 96px; }
+  .sidebar { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; height: 70px; flex-direction: row; align-items: center; padding: 6px 8px; border-radius: 22px; z-index: 900; overflow: visible; }
+  .sidebar .logo { display: none; }
+  .sidebar .navigation { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: space-around; gap: 2px; margin: 0; padding: 0; width: 100%; }
+  .nav-item { flex: 1; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; min-width: 0; margin: 0; height: 100%; }
+  .nav-item span:not(.nav-icon) { display: block; font-size: 10px; line-height: 1.25; white-space: nowrap; }
+  .nav-item .nav-icon { font-size: 20px; }
+  .main-content, .main { margin-left: 0; width: 100%; }
+  .sync-badge { position: absolute; top: -30px; right: 6px; width: auto; margin: 0; padding: 4px 10px; font-size: 11px; background: #25154d; box-shadow: 0 6px 16px rgba(20, 12, 40, 0.3); }
+  .sync-badge.synced { display: none; }
+  .pm-fab { bottom: 92px; right: 14px; }
+  .pm-toasts { bottom: 92px; }
+  .summary-cards { grid-template-columns: 1fr; }
+  .summary-cards > * { min-width: 0; }
+  .period-nav { justify-content: stretch; width: 100%; }
+  .period-step { width: 100%; }
+  .period-step .label { flex: 1; min-width: 0; }
+  .period-nav select { flex: 1 1 100%; }
+  .sort-mobile { display: block; }
+  /* transactions become cards so the amount is always visible (no sideways scrolling) */
+  #transaction-history .history-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #transaction-history .history-tools > * { grid-column: 1 / -1; }
+  #transaction-history .history-tools > #historyFrom, #transaction-history .history-tools > #historyTo { grid-column: auto; }
+  #transaction-history .table-wrap { overflow: visible; border: 0; background: none; }
+  #transaction-history table, #transaction-history tbody { display: block; width: 100%; min-width: 0; }
+  #transaction-history thead { display: none; }
+  #transaction-history tr { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "desc desc desc amt" "cat date . act"; gap: 8px 10px; align-items: center; padding: 12px 14px; margin-bottom: 10px; border-radius: 16px; background: var(--panel-alt); }
+  #transaction-history td { display: block; padding: 0; border: 0; }
+  #transaction-history td:nth-child(1) { grid-area: date; font-size: 0.8rem; color: var(--muted); }
+  #transaction-history td:nth-child(2) { grid-area: cat; }
+  #transaction-history td:nth-child(3) { grid-area: desc; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+  #transaction-history td:nth-child(4) { display: none; }
+  #transaction-history td:nth-child(5) { grid-area: amt; font-weight: 800; text-align: right; }
+  #transaction-history td:nth-child(6) { grid-area: act; display: flex; gap: 6px; }
+  #transaction-history td.empty-row { grid-area: 1 / 1 / 2 / -1; text-align: center; }
+}
+.nav-label .short { display: none; }
+@media (max-width: 700px) {
+  .nav-label { min-width: 0; overflow: visible; line-height: 1.25; }
+  .nav-item .nav-label .full { display: none; }
+  .nav-item .nav-label .short { display: inline; }
+  .nav-item .nav-label { display: block; }
+}
+
+/* Expense tabs, edit pop-up, split shortcut */
+.page-expensemanager [hidden] { display: none !important; }
+.exp-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 18px; }
+.exp-tabs button { white-space: nowrap; }
+.tab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start; }
+.tab-grid > *, .tab-grid .panel { grid-area: auto; min-width: 0; }
+.tab-grid > .wide { grid-column: 1 / -1; }
+.edit-dialog { border: 0; padding: 0; background: transparent; width: min(460px, 94vw); max-height: 92vh; }
+.edit-dialog::backdrop { background: rgb(0 0 0 / .55); }
+.edit-dialog > button { width: 100%; margin-top: 8px; }
+.split-fab { position: fixed; right: 18px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
+
+.chart-tip { position: fixed; transform: translate(-50%, -100%); z-index: 50; pointer-events: none; white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: #1d1b2e; color: #fff; font-size: 13px; }
